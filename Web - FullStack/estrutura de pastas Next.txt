@@ -1,0 +1,34 @@
+frontend/
+├── public/
+├── src/
+│   ├── app/
+│   │   ├── (auth)/
+│   │   │   ├── login/page.tsx
+│   │   │   └── register/page.tsx
+│   │   ├── (dashboard)/
+│   │   │   ├── layout.tsx
+│   │   │   └── orders/page.tsx
+│   │   ├── layout.tsx
+│   │   ├── page.tsx
+│   │   └── globals.css
+│   ├── components/
+│   │   ├── ui/              # botões, inputs, primitivos (shadcn etc.)
+│   │   └── shared/           # header, footer, componentes reaproveitáveis
+│   ├── features/             # organização por domínio/feature
+│   │   ├── auth/
+│   │   │   ├── components/
+│   │   │   ├── hooks/
+│   │   │   └── schemas.ts
+│   │   └── orders/
+│   │       ├── components/
+│   │       └── hooks/
+│   ├── hooks/                 # hooks globais (useDebounce, useMediaQuery...)
+│   ├── lib/
+│   │   ├── api/
+│   │   │   └── client.ts      # instância do client de API (fetch/axios/hono client)
+│   │   └── utils.ts
+│   ├── stores/                # zustand/jotai, se usar estado global
+│   └── types/
+├── next.config.ts
+├── tsconfig.json
+└── package.json

@@ -1,0 +1,30 @@
+backend/
+├── src/
+│   ├── index.ts                 # entry point, monta o app Hono
+│   ├── routes/
+│   │   ├── index.ts             # agrega todas as rotas
+│   │   ├── users.routes.ts
+│   │   └── orders.routes.ts
+│   ├── controllers/
+│   │   ├── users.controller.ts
+│   │   └── orders.controller.ts
+│   ├── services/
+│   │   ├── users.service.ts     # regra de negócio
+│   │   └── orders.service.ts
+│   ├── repositories/
+│   │   ├── users.repository.ts  # acesso a dados (db queries)
+│   │   └── orders.repository.ts
+│   ├── middlewares/
+│   │   ├── auth.middleware.ts
+│   │   └── error-handler.middleware.ts
+│   ├── schemas/
+│   │   ├── users.schema.ts      # validação com zod
+│   │   └── orders.schema.ts
+│   ├── lib/
+│   │   └── db.ts                # client do banco (drizzle/prisma/etc)
+│   ├── config/
+│   │   └── env.ts                # validação de variáveis de ambiente
+│   └── types/
+├── tests/
+├── tsconfig.json
+└── package.json

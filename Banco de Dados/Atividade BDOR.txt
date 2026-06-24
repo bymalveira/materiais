@@ -1,0 +1,118 @@
+CREATE TYPE tp_estado AS (
+	nome VARCHAR(40),
+	sigla CHAR(2)
+);
+
+CREATE TYPE tp_cidade AS (
+	nome VARCHAR(100),
+	estado tp_estado
+);
+
+CREATE TYPE tp_bairro AS (
+	nome VARCHAR(200),
+	cidade tp_cidade
+);
+
+CREATE TYPE tp_endereco AS (
+	rua VARCHAR(100),
+	cep VARCHAR(10),
+	bairro tp_bairro
+);
+
+
+CREATE TABLE IF NOT EXISTS aluno (
+	id SERIAL PRIMARY KEY,
+	nome VARCHAR(100),
+	endereco tp_endereco,
+	disciplinas TEXT[]
+);
+
+
+CREATE TABLE IF NOT EXISTS curso (
+	nome VARCHAR(10),
+	disciplinas TEXT[]
+);
+
+
+INSERT INTO aluno (nome, endereco, disciplinas) VALUES
+(
+	'Marcus Emanuel',
+	ROW(
+		'José Alves Maia',
+		'62930-000',
+		ROW(
+			'Zona Rural',
+			ROW(
+				'Russas',
+				ROW(
+					'Ceará',
+					'CE'
+				)::tp_estado
+			)::tp_cidade
+		)::tp_bairro
+	)::tp_endereco,
+	ARRAY['Programação Web', 'Banco de Dados', 'Analise', 'POO']::TEXT[]
+);
+
+INSERT INTO aluno (nome, endereco, disciplinas) VALUES
+(
+	'Caique Breno',
+	ROW(
+		'José Ferreira',
+		'62930-000',
+		ROW(
+			'Luiz Alves',
+			ROW(
+				'Limoeiro',
+				ROW(
+					'Ceará',
+					'CE'
+				)::tp_estado
+			)::tp_cidade
+		)::tp_bairro
+	)::tp_endereco,
+	ARRAY['Banco de Dados']::TEXT[]
+);
+
+
+INSERT INTO curso (nome, disciplinas) VALUES
+('DDS', ARRAY['Programação Web', 'Banco de Dados', 'Analise', 'POO']::TEXT[]),
+('MASSO', ARRAY['Anatomia', 'Gestão', 'Ética']::TEXT[])
+
+
+SELECT
+	C.nome,
+	D.valor,
+	D.posicao
+FROM curso C
+CROSS JOIN LATERAL UNNEST(C.disciplinas) WITH ORDINALITY AS D(valor, posicao);
+
+SELECT
+    A.nome,
+    (A.endereco).rua
+FROM aluno A;
+
+
+
+SELECT (A.endereco).bairro.cidade.nome
+FROM aluno A;
+
+
+SELECT
+	A.nome AS aluno,
+	(A.endereco).bairro.cidade.estado.nome AS estado,
+	(A.endereco).bairro.cidade.nome AS cidade,
+	(A.endereco).bairro.nome AS bairro,
+	(A.endereco).rua AS rua,
+	(A.endereco).cep AS cep
+FROM aluno A;
+
+SELECT
+	C.nome,
+	M.materia,
+	M.posicao
+FROM curso C
+CROSS JOIN LATERAL UNNEST(C.disciplinas) WITH ORDINALITY AS M(materia, posicao)
+WHERE C.nome = 'masso' OR C.nome = 'Masso' OR C.nome = 'MASSO';
+
+
